@@ -1,0 +1,169 @@
+/*
+ * Panda Pharmacy design foundation.
+ * UI Stage 1 only. These tokens and .panda-* classes are not applied to
+ * existing pages yet. Product images stay on .product-frame in style.css.
+ */
+
+:root {
+    --panda-green-950: #083322;
+    --panda-green-800: #0f5c34;
+    --panda-green-700: #157a45;
+    --panda-emerald-600: #1f9d5a;
+    --panda-emerald-100: #e7f5ee;
+    --panda-white: #ffffff;
+    --panda-canvas: #f4f7f5;
+    --panda-ink: #1c2b24;
+    --panda-muted: #5c6b63;
+    --panda-line: #d7e3dc;
+    --panda-warning-bg: #fff4d6;
+    --panda-warning-ink: #7a5b00;
+    --panda-danger: #9f2d2d;
+    --panda-space-1: 0.25rem;
+    --panda-space-2: 0.5rem;
+    --panda-space-3: 0.75rem;
+    --panda-space-4: 1rem;
+    --panda-space-5: 1.5rem;
+    --panda-space-6: 2rem;
+    --panda-space-7: 2.5rem;
+    --panda-radius-sm: 0.5rem;
+    --panda-radius-md: 0.75rem;
+    --panda-radius-lg: 1rem;
+    --panda-shadow: 0 8px 24px rgba(8, 51, 34, 0.06);
+    --panda-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --panda-ease: 180ms ease;
+}
+
+.panda-btn,
+.panda-field,
+.panda-card,
+.panda-badge,
+.panda-alert,
+.panda-empty,
+.panda-skeleton,
+.panda-enter {
+    font-family: var(--panda-font);
+}
+
+.panda-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--panda-space-2);
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--panda-green-700);
+    border-radius: var(--panda-radius-sm);
+    background: var(--panda-green-700);
+    color: var(--panda-white);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.panda-btn:hover,
+.panda-btn:focus-visible {
+    background: var(--panda-green-800);
+    border-color: var(--panda-green-800);
+    color: var(--panda-white);
+}
+
+.panda-btn-quiet {
+    background: var(--panda-white);
+    color: var(--panda-green-800);
+}
+
+.panda-field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--panda-line);
+    border-radius: var(--panda-radius-sm);
+    background: var(--panda-white);
+    color: var(--panda-ink);
+}
+
+.panda-field:focus {
+    outline: 2px solid var(--panda-emerald-600);
+    outline-offset: 1px;
+    border-color: var(--panda-emerald-600);
+}
+
+.panda-card {
+    background: var(--panda-white);
+    border: 1px solid var(--panda-line);
+    border-radius: var(--panda-radius-md);
+    box-shadow: var(--panda-shadow);
+}
+
+.panda-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: var(--panda-emerald-100);
+    color: var(--panda-green-800);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.panda-alert {
+    padding: var(--panda-space-3) var(--panda-space-4);
+    border: 1px solid var(--panda-line);
+    border-radius: var(--panda-radius-sm);
+    background: var(--panda-white);
+    color: var(--panda-ink);
+}
+
+.panda-empty {
+    padding: var(--panda-space-6);
+    border: 1px dashed var(--panda-line);
+    border-radius: var(--panda-radius-md);
+    background: var(--panda-white);
+    color: var(--panda-muted);
+    text-align: center;
+}
+
+.panda-skeleton {
+    min-height: 1rem;
+    border-radius: var(--panda-radius-sm);
+    background: var(--panda-emerald-100);
+}
+
+.panda-enter {
+    animation: panda-enter var(--panda-ease) both;
+}
+
+@keyframes panda-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panda-enter,
+    .panda-btn,
+    .panda-card,
+    .panda-skeleton {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .panda-btn,
+    .panda-card,
+    .panda-field {
+        transition: background-color var(--panda-ease), border-color var(--panda-ease), color var(--panda-ease), transform var(--panda-ease);
+    }
+
+    .panda-btn:active {
+        transform: translateY(1px);
+    }
+}
