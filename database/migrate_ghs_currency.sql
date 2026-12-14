@@ -1,0 +1,14 @@
+-- Forward-only currency migration for an existing Panda Pharmacy database.
+-- Does not delete orders, payments, products, stock, or history.
+-- Does not convert SSP amounts into GHS and does not relabel payment rows.
+-- Apply with: php database/migrate_ghs_currency.php
+-- Do not import schema.sql over this database.
+
+-- The PHP migrator is the executable form of this change. This file documents it.
+-- Existing orders.currency becomes SSP.
+-- Existing products keep their numeric price, copy it to archived_ssp_price, and stay price_currency SSP until a GH₵ price is saved.
+-- Existing payments.currency stays SSP.
+-- payments.currency may be SSP or GHS after the check is widened.
+-- payments.provider and orders.payment_method gain paystack.
+-- settings.currency_code becomes the active shop currency GHS.
+-- settings.delivery_fee is not treated as GH₵ until delivery_fee_currency is GHS.

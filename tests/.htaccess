@@ -1,0 +1,2 @@
+# Test scripts can write to isolated databases. They are not web pages.
+Require all denied

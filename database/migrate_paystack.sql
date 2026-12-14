@@ -1,0 +1,13 @@
+-- Paystack migration is intentionally not applied.
+--
+-- The live payments.currency check is `currency` = 'SSP'.
+-- orders.payment_method is mobile_money, card, cash_on_collection, cash_on_delivery.
+-- payments.provider is simulated, mtn_momo, card_gateway, cash.
+--
+-- Paystack's transaction API accepts NGN, GHS, ZAR and USD.
+-- A Ghana merchant account charges GHS unless Paystack has enabled another
+-- of those currencies. SSP is not a Paystack currency.
+--
+-- Do not add a paystack provider, do not store GHS amounts in this table,
+-- and do not drop the SSP check until the order currency and the Paystack
+-- charge currency are the same supported currency. No exchange rate is applied.

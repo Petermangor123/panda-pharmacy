@@ -1,0 +1,49 @@
+# Local secrets and environment
+/app/config/config.php
+/.env
+
+# Runtime logs and login throttle data
+/app/logs/*.log
+/app/storage/*.json
+
+# Private prescription files
+/app/private_uploads/prescriptions/*
+!/app/private_uploads/prescriptions/.gitkeep
+
+# Uploaded product images
+/public/assets/uploads/products/*
+!/public/assets/uploads/products/.gitkeep
+
+# Local backups, logs, and private database dumps
+/app/logs/
+/app/storage/backups/
+/database/panda_pharmacy_xampp.sql
+
+# Local preparation copies
+/local-deploy-prep/
+/.agents/
+
+# Notes kept on this machine, not part of the submission
+/PANDA_PHARMACY_AUTHENTICATION_DIAGNOSTIC.md
+/PANDA_PHARMACY_PRODUCT_AND_BRAND_DISCOVERY.md
+/docs/FINAL_PROJECT_REPORT.md
+/docs/IMPLEMENTATION_PROGRESS.md
+/docs/HARDCODED_DATA_AUDIT.md
+/docs/development-checklist.md
+/docs/screenshot-checklist.md
+/docs/FILEZILLA_UPLOAD_DIAGNOSIS.md
+/docs/ASHESI_FILEZILLA_UPLOAD_GUIDE.md
+/docs/ASHESI_DEPLOYMENT_VERIFICATION.md
+/docs/ASHESI_UPLOAD_MANIFEST.md
+/docs/ASHESI_DEPLOYMENT_READINESS_REPORT.md
+/docs/ASHESI_NESTED_DEPLOYMENT_VERIFICATION.md
+/docs/Panda_Pharmacy_Implementation_Roadmap.pdf
+/docs/SUBMISSION.md
+
+# OS and editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.zip

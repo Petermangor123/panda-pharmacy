@@ -1,0 +1,13 @@
+# Protect files that sit next to public/. Requests for public/ still work.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(\.agents|app|database|docs|tests)(/|$) - [F,L]
+RewriteRule ^\.env(\..*)?$ - [F,L]
+
+<FilesMatch "(?i)^(README\.md|\.env|\.env\..+|\.gitignore|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(?i)\.(sql|log|ini|bak|md|yml|yaml)$">
+    Require all denied
+</FilesMatch>
